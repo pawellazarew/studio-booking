@@ -5,7 +5,8 @@ struct ScheduleScreen: View {
 
     let service: Service
     let days: [Date]
-    @Binding var day: Date
+    let day: Date
+    let selectDay: (Date) -> Void
     @Binding var time: String?
     let confirm: () -> Void
 
@@ -69,7 +70,7 @@ struct ScheduleScreen: View {
                 HStack(spacing: 7) {
                     ForEach(days, id: \.self) { date in
                         let selected = day == date
-                        Button { day = date } label: {
+                        Button { selectDay(date) } label: {
                             VStack(spacing: 4) {
                                 Text(Schedule.format(date, as: "EEE").capitalized)
                                     .font(.caption.weight(.medium))
@@ -134,7 +135,7 @@ struct ScheduleScreen: View {
             Text("В этот день нет свободного времени")
                 .font(.headline)
             if let next = Schedule.nearestAvailable(after: day, for: service) {
-                Button("Ближайшая дата · \(Schedule.format(next, as: "d MMMM"))") { day = next }
+                Button("Ближайшая дата · \(Schedule.format(next, as: "d MMMM"))") { selectDay(next) }
                     .font(.subheadline.weight(.semibold))
                     .frame(minHeight: 44)
             }

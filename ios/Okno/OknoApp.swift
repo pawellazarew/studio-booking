@@ -33,8 +33,10 @@ struct BookingFlow: View {
                     switch route {
                     case .schedule:
                         ScheduleScreen(
-                            service: service, days: availableDays,
-                            day: Binding(get: { day ?? availableDays[0] }, set: selectDay),
+                            service: service,
+                            days: availableDays,
+                            day: day ?? availableDays[0],
+                            selectDay: { selectDay($0) },
                             time: $time,
                             confirm: confirm
                         )
